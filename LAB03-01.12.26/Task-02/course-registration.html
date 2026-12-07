@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Course Registration</title>
+
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 8px;
+        }
+    </style>
+
+</head>
+
+<body align="center">
+
+    <h1>Course Registration Form</h1>
+
+
+    <form action="course-confirm.html" method="get">
+
+
+        <!-- Student Information -->
+
+        <fieldset>
+
+            <legend><h2> Student Information</h2></legend>
+
+            <table align="center">
+
+                <tr>
+                    <td><label for="name">Full Name:</label></td>
+                    <td>
+                        <input type="text" id="name" name="name"
+                               minlength="3" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="roll">Roll Number:</label></td>
+                    <td>
+                        <input type="text" id="roll" name="roll"
+                               pattern="[0-9]{7}"
+                               title="Enter exactly 7 digits"
+                               required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="email">Email:</label></td>
+                    <td>
+                        <input type="email" id="email" name="email"
+                               required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="mobile">Mobile Number:</label></td>
+                    <td>
+                        <input type="tel" id="mobile" name="mobile"
+                               pattern="01[0-9]{9}"
+                               title="Enter 11 digits starting with 01"
+                               required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="session">Academic Session:</label></td>
+                    <td>
+                        <select id="session" name="session" required>
+
+                            <option value="" selected disabled>
+                                Select Session
+                            </option>
+
+                            <option value="2022-23">2022-23</option>
+                            <option value="2023-24">2023-24</option>
+                            <option value="2024-25">2024-25</option>
+                            <option value="2025-26">2025-26</option>
+
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Registration Type:</td>
+                    <td>
+
+                        <input type="radio" id="regular"
+                               name="registration"
+                               value="Regular" required>
+
+                        <label for="regular">Regular</label>
+
+                        <input type="radio" id="backlog"
+                               name="registration"
+                               value="Backlog/Improvement" required>
+
+                        <label for="backlog">
+                            Backlog/Improvement
+                        </label>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </fieldset>
+
+
+        <br>
+
+
+        <!-- Course Selection -->
+
+        <fieldset>
+
+            <legend><h2>Course Selection</h2></legend>
+
+            <table align="center">
+
+                
+
+                <thead>
+
+                    <tr>
+                        <th>Select</th>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Type</th>
+                        <th>Credit</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <!-- Theory Courses -->
+
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="ETE 3111" id="c1">
+                        </td>
+
+                        <td>
+                            <label for="c1">ETE 3111</label>
+                        </td>
+
+                        <td>Digital Communication</td>
+
+                        <td rowspan="5">Theory</td>
+
+                        <td>3.0</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="ETE 3113" id="c2">
+                        </td>
+
+                        <td>
+                            <label for="c2">ETE 3113</label>
+                        </td>
+
+                        <td>Microwave Engineering</td>
+
+                        <td>3.0</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="ETE 3115" id="c3">
+                        </td>
+
+                        <td>
+                            <label for="c3">ETE 3115</label>
+                        </td>
+
+                        <td>Numerical Methods in Engineering</td>
+
+                        <td>3.0</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="ETE 3117" id="c4">
+                        </td>
+
+                        <td>
+                            <label for="c4">ETE 3117</label>
+                        </td>
+
+                        <td>Control System</td>
+
+                        <td>3.0</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="EEE 3153" id="c4">
+                        </td>
+
+                        <td>
+                            <label for="c4">EEE 3153</label>
+                        </td>
+
+                        <td>Power System</td>
+
+                        <td>3.0</td>
+
+                    </tr>
+
+                    
+
+
+
+
+                    <!-- Sessional Courses -->
+
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="ETE 3112" id="c5">
+                        </td>
+
+                        <td>
+                            <label for="c5">ETE 3112</label>
+                        </td>
+
+                        <td>Sessional Based on ETE 3111 </td>
+
+                        <td rowspan="6">Sessional</td>
+
+                        <td>0.75</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="ETE 3114" id="c6">
+                        </td>
+
+                        <td>
+                            <label for="c6">ETE 3114</label>
+                        </td>
+
+                        <td>Sessional Based on ETE 3113</td>
+
+                        <td>0.75</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="ETE 3116" id="c6">
+                        </td>
+
+                        <td>
+                            <label for="c6">ETE 3116</label>
+                        </td>
+
+                        <td>Sessional Based on ETE 3115</td>
+
+                        <td>0.75</td>
+
+                    </tr>
+                     
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="ETE 3118" id="c6">
+                        </td>
+
+                        <td>
+                            <label for="c6">ETE 3118</label>
+                        </td>
+
+                        <td>Sessional Based on ETE 3117</td>
+
+                        <td>0.75</td>
+
+                    </tr>
+                    
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="EEE 3154" id="c6">
+                        </td>
+
+                        <td>
+                            <label for="c6">EEE 3154</label>
+                        </td>
+
+                        <td>Sessional Based on EEE 3153</td>
+
+                        <td>0.75</td>
+
+                    </tr>
+                    
+                    <tr>
+
+                        <td>
+                            <input type="checkbox" name="course"
+                                   value="CSE 3154" id="c6">
+                        </td>
+
+                        <td>
+                            <label for="c6">CSE 3154</label>
+                        </td>
+
+                        <td>Web Programming</td>
+
+                        <td>1.5</td>
+
+                    </tr>
+
+
+                </tbody>
+
+
+                <!-- Table Footer -->
+
+                <tfoot>
+
+                    <tr>
+                        <td colspan="4">
+                            Maximum Credit
+                        </td>
+
+                        <td>20.25</td>
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </fieldset>
+
+
+        <br>
+
+        <input type="submit" value="Submit Registration">
+
+        <input type="reset" value="Reset">
+
+    </form>
+
+</body>
+
+</html>
