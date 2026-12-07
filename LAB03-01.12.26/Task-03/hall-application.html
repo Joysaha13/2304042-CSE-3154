@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUET Hall Application Form</title>
+</head>
+<body>
+
+    <h1>RUET Hall Application Form</h1>
+
+    <p><b>Please complete all required fields.</b></p>
+
+    <!-- GET is used because the assignment requires it.
+         A real hall application should use POST because GET
+         puts personal information in the URL. POST is safer
+         for sensitive information and supports file uploads. -->
+
+    <form action="application-confirm.html" method="get">
+
+        <!-- Section A: Applicant Details -->
+        <fieldset>
+            <legend><h3>A. Applicant Details</h3></legend>
+
+            <p>
+                <label for="name">Full Name:</label><br>
+                <input type="text" id="name" name="name" required>
+            </p>
+
+            <p>
+                <label for="roll">Roll Number:</label><br>
+                <input type="text" id="roll" name="roll"
+                       pattern="[0-9]{7}" minlength="7"
+                       maxlength="7" required>
+            </p>
+
+            <p>
+                <label for="department">Department:</label><br>
+                <select id="department" name="department" required>
+                    <option value="">Select Department</option>
+                    <option>ETE</option>
+                    <option>CSE</option>
+                    <option>EEE</option>
+                    <option>CE</option>
+                    <option>ME</option>
+                    <option>IPE</option>
+                    <option>GCE</option>
+                    <option>MTE</option>
+                    <option>Architecture</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="dob">Date of Birth:</label><br>
+                <input type="date" id="dob" name="dob"
+                       min="1990-01-01" max="2026-12-07" required>
+            </p>
+
+            <p>
+                <label for="mobile">Mobile Number:</label><br>
+                <input type="tel" id="mobile" name="mobile"
+                       pattern="01[3-9][0-9]{8}"
+                       placeholder="01XXXXXXXXX"
+                       maxlength="11" required>
+            </p>
+
+            <p>
+                <label for="photo">Upload Photo:</label><br>
+                <input type="file" id="photo" name="photo"
+                       accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                       required>
+            </p>
+        </fieldset>
+
+
+        <!-- Section B: Permanent Address -->
+        <fieldset>
+            <legend><h3>B. Permanent Address</h3></legend>
+
+            <p>
+                <label for="division">Division:</label><br>
+                <select id="division" name="division" required>
+                    <option value="">Select Division</option>
+                    <option>Barishal</option>
+                    <option>Chattogram</option>
+                    <option>Dhaka</option>
+                    <option>Khulna</option>
+                    <option>Mymensingh</option>
+                    <option>Rajshahi</option>
+                    <option>Rangpur</option>
+                    <option>Sylhet</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="address">Permanent Address:</label><br>
+                <textarea id="address" name="address"
+                          rows="4" cols="40"
+                          maxlength="250" required></textarea>
+            </p>
+
+            <p>
+                <label for="distance">Distance from RUET (km):</label><br>
+                <input type="number" id="distance" name="distance"
+                       min="0" max="1000" step="0.1" required>
+            </p>
+        </fieldset>
+
+
+        <!-- Section C: Academic Results -->
+        <fieldset>
+            <legend><h3>C. Academic Results</h3></legend>
+
+            <table border="1">
+                <caption>Academic Results</caption>
+
+                <tr>
+                    <th>Examination</th>
+                    <th>Board/Institution</th>
+                    <th>Passing Year</th>
+                    <th>GPA/CGPA</th>
+                </tr>
+
+                <tr>
+                    <th>SSC</th>
+
+                    <td>
+                        <input type="text" name="sscBoard"
+                               aria-label="SSC Board" required>
+                    </td>
+
+                    <td>
+                        <input type="number" name="sscYear"
+                               aria-label="SSC Passing Year"
+                               min="1990" max="2026" required>
+                    </td>
+
+                    <td>
+                        <input type="number" name="sscGPA"
+                               aria-label="SSC GPA"
+                               min="0" max="5"
+                               step="0.01" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>HSC</th>
+
+                    <td>
+                        <input type="text" name="hscBoard"
+                               aria-label="HSC Board" required>
+                    </td>
+
+                    <td>
+                        <input type="number" name="hscYear"
+                               aria-label="HSC Passing Year"
+                               min="1990" max="2026" required>
+                    </td>
+
+                    <td>
+                        <input type="number" name="hscGPA"
+                               aria-label="HSC GPA"
+                               min="0" max="5"
+                               step="0.01" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>B.Sc. (so far)</th>
+
+                    <td>
+                        <input type="text" name="bscInstitution"
+                               aria-label="BSc Institution">
+                    </td>
+
+                    <td>
+                        <input type="number" name="bscYear"
+                               aria-label="BSc Passing Year"
+                               min="1990" max="2026">
+                    </td>
+
+                    <td>
+                        <input type="number" name="bscCGPA"
+                               aria-label="BSc CGPA"
+                               min="0" max="4"
+                               step="0.01">
+                    </td>
+                </tr>
+            </table>
+
+            <p>B.Sc. results are optional if not available yet.</p>
+        </fieldset>
+
+
+        <!-- Section D: Hall Preference -->
+        <fieldset>
+            <legend><h3>D. Hall Preference</h3></legend>
+
+            <p><b>Preferred Hall:</b></p>
+
+            <input type="radio" id="hall1" name="hall"
+                   value="Hall 1" required>
+            <label for="hall1">Hall 1</label><br>
+
+            <input type="radio" id="hall2" name="hall"
+                   value="Hall 2">
+            <label for="hall2">Hall 2</label><br>
+
+            <input type="radio" id="hall3" name="hall"
+                   value="Hall 3">
+            <label for="hall3">Hall 3</label><br>
+
+            <input type="radio" id="hall4" name="hall"
+                   value="Hall 4">
+            <label for="hall4">Hall 4</label><br>
+
+
+            <p><b>Facilities Needed:</b></p>
+
+            <input type="checkbox" id="internet"
+                   name="facilities" value="Internet">
+            <label for="internet">Internet</label><br>
+
+            <input type="checkbox" id="reading"
+                   name="facilities" value="Reading Room">
+            <label for="reading">Reading Room</label><br>
+
+            <input type="checkbox" id="laundry"
+                   name="facilities" value="Laundry">
+            <label for="laundry">Laundry</label><br>
+
+            <input type="checkbox" id="dining"
+                   name="facilities" value="Dining">
+            <label for="dining">Dining Facility</label><br>
+
+            <input type="checkbox" id="prayer"
+                   name="facilities" value="Prayer Room">
+            <label for="prayer">Prayer Room</label>
+
+
+            <p>
+                <label for="movein">Preferred Move-in Date:</label><br>
+                <input type="date" id="movein"
+                       name="movein" required>
+            </p>
+
+            <p>
+                <label for="reason">Reason for Applying:</label><br>
+                <textarea id="reason" name="reason"
+                          rows="4" cols="40"
+                          minlength="20" required></textarea>
+            </p>
+        </fieldset>
+
+
+        <!-- Hidden form version -->
+        <input type="hidden" name="formVersion" value="1.0">
+
+
+        <!-- Declaration -->
+        <p>
+            <input type="checkbox" id="declaration"
+                   name="declaration" value="accepted" required>
+
+            <label for="declaration">
+                I declare that the information provided is correct.
+            </label>
+        </p>
+
+
+        <!-- Form buttons -->
+        <button type="submit">Submit Application</button>
+        <button type="reset">Clear</button>
+
+    </form>
+
+</body>
+</html>
